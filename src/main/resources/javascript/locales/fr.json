@@ -1,0 +1,89 @@
+{
+  "menu": "Namespaces",
+  "title": "Espaces de noms",
+  "intro": "Les espaces de noms JCR de cette plateforme : chaque préfixe, son URI, et les modules dont les types de nœud y sont déclarés. L'URI est lue deux fois, dans les définitions chargées par Jahia et dans le dépôt, et les deux doivent être identiques.",
+  "summary": "{{namespaces}} espaces de noms, {{types}} types de nœud.",
+  "mismatchSummary": "{{count}} préfixe(s) n'ont pas la même URI dans les définitions et dans le dépôt : un module qui déclare ce préfixe ne pourra pas déployer ses définitions tant que l'une des deux n'aura pas été changée.",
+  "error": "Les espaces de noms n'ont pas pu être lus : {{message}}",
+  "action": {
+    "refresh": "Actualiser",
+    "exportCsv": "Exporter en CSV",
+    "exportJson": "Exporter en JSON"
+  },
+  "column": {
+    "prefix": "Préfixe",
+    "uri": "URI",
+    "modules": "Modules",
+    "types": "Types de nœud",
+    "state": "État"
+  },
+  "prefix": {
+    "default": "(espace de noms par défaut)",
+    "reserved": "JCR",
+    "reservedHelp": "Réservé par la spécification JCR : aucun module ne peut le déclarer."
+  },
+  "uri": {
+    "definitions": "Définitions : {{uri}}",
+    "repository": "Dépôt : {{uri}}",
+    "empty": "(URI vide)"
+  },
+  "modules": {
+    "none": "Aucun module"
+  },
+  "types": {
+    "mixins": "Mixins : {{count}}",
+    "items": "Propriétés : {{count}}"
+  },
+  "state": {
+    "URI_MISMATCH": "URI différente",
+    "DEFINITIONS_ONLY": "Absent du dépôt",
+    "PROPERTIES_ONLY": "Propriétés seulement",
+    "NO_NODE_TYPE": "Aucun type de nœud",
+    "IN_USE": "Utilisé"
+  },
+  "stateHelp": {
+    "URI_MISMATCH": "Les définitions et le dépôt donnent deux URI différentes à ce préfixe.",
+    "DEFINITIONS_ONLY": "Les définitions chargées déclarent ce préfixe, le dépôt ne le contient pas encore.",
+    "PROPERTIES_ONLY": "Aucun type de nœud n'y est déclaré, mais des définitions de propriétés ou de nœuds enfants d'autres types portent ce préfixe (j:view, jcr:title).",
+    "NO_NODE_TYPE": "Enregistré, mais aucun type de nœud chargé n'y est déclaré : un préfixe intégré à JCR, ou laissé par un module disparu.",
+    "IN_USE": "Enregistré, et des types de nœud y sont déclarés."
+  },
+  "filter": {
+    "search": "Rechercher un préfixe, une URI, un module ou un type de nœud",
+    "all": "Tous les états",
+    "state": "Filtrer par état",
+    "shown": "{{shown}} sur {{total}} affichés",
+    "noMatch": "Aucun espace de noms ne correspond à la recherche."
+  },
+  "pagination": {
+    "itemsPerPage": "Lignes par page",
+    "of": "sur"
+  },
+  "details": {
+    "modules": "Modules",
+    "nodeTypes": "Types de nœud",
+    "items": "Propriétés et nœuds enfants",
+    "itemsHelp": "Définitions de propriétés et de nœuds enfants nommées avec ce préfixe, dans tous les types de nœud.",
+    "module": "Module",
+    "version": "Version",
+    "sites": "Sites",
+    "core": "Cœur de Jahia",
+    "noSite": "Aucun site",
+    "nodeType": "Type de nœud",
+    "kind": "Nature",
+    "mixin": "Mixin",
+    "primary": "Type principal",
+    "abstract": "Abstrait",
+    "supertypes": "Supertypes",
+    "item": "Nom",
+    "declaringType": "Déclaré par",
+    "itemKind": {
+      "PROPERTY": "Propriété",
+      "CHILD_NODE": "Nœud enfant"
+    },
+    "noModule": "Aucun module ne déclare quoi que ce soit dans cet espace de noms.",
+    "noNodeType": "Aucun type de nœud n'est déclaré dans cet espace de noms.",
+    "noItem": "Aucune propriété ni aucun nœud enfant ne porte ce préfixe.",
+    "error": "Les détails n'ont pas pu être lus : {{message}}"
+  }
+}

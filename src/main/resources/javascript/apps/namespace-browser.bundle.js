@@ -1,0 +1,2 @@
+(()=>{var t={423(){}};const r={};function o(n){const e=r[n];if(void 0!==e)return e.exports;const s=r[n]={exports:{}};return t[n](s,s.exports,o),s.exports}o.m=t,o.c=r,o.o=(t,r)=>Object.prototype.hasOwnProperty.call(t,r),(()=>{o.S={};const t={},r={};o.I=(n,e)=>{e=e||[];const s=r[n]=r[n]||{};if(e.indexOf(s)>=0)return;if(e.push(s),t[n])return t[n];o.o(o.S,n)||(o.S[n]={}),o.S[n];const c=[];return t[n]=c.length?Promise.all(c).then(()=>t[n]=1):1}})(),o(423)})();
+//# sourceMappingURL=namespace-browser.bundle.js.map
