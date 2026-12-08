@@ -1,0 +1,89 @@
+{
+  "menu": "Namespaces",
+  "title": "Namespaces",
+  "intro": "The JCR namespaces of this platform: each prefix, its URI, and the modules whose node types are declared in it. The URI is read twice, from the definitions Jahia loaded and from the repository, and the two must match.",
+  "summary": "{{namespaces}} namespaces, {{types}} node types.",
+  "mismatchSummary": "{{count}} prefix(es) have a different URI in the definitions and in the repository: a module declaring that prefix will fail to deploy its definitions until one of the two is changed.",
+  "error": "The namespaces could not be read: {{message}}",
+  "action": {
+    "refresh": "Refresh",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON"
+  },
+  "column": {
+    "prefix": "Prefix",
+    "uri": "URI",
+    "modules": "Modules",
+    "types": "Node types",
+    "state": "State"
+  },
+  "prefix": {
+    "default": "(default namespace)",
+    "reserved": "JCR",
+    "reservedHelp": "Reserved by the JCR specification: no module can declare it."
+  },
+  "uri": {
+    "definitions": "Definitions: {{uri}}",
+    "repository": "Repository: {{uri}}",
+    "empty": "(empty URI)"
+  },
+  "modules": {
+    "none": "No module"
+  },
+  "types": {
+    "mixins": "Mixins: {{count}}",
+    "items": "Properties: {{count}}"
+  },
+  "state": {
+    "URI_MISMATCH": "URI differs",
+    "DEFINITIONS_ONLY": "Not in repository",
+    "PROPERTIES_ONLY": "Properties only",
+    "NO_NODE_TYPE": "No node type",
+    "IN_USE": "In use"
+  },
+  "stateHelp": {
+    "URI_MISMATCH": "The definitions and the repository give this prefix two different URIs.",
+    "DEFINITIONS_ONLY": "The loaded definitions declare this prefix, the repository does not hold it yet.",
+    "PROPERTIES_ONLY": "No node type is declared in it, but property or child node definitions of other types are named with it (j:view, jcr:title).",
+    "NO_NODE_TYPE": "Registered, but no loaded node type is declared in it: a JCR built-in, or a prefix left by a module that is gone.",
+    "IN_USE": "Registered, and node types are declared in it."
+  },
+  "filter": {
+    "search": "Search a prefix, URI, module or node type",
+    "all": "All states",
+    "state": "Filter by state",
+    "shown": "{{shown}} of {{total}} shown",
+    "noMatch": "No namespace matches the search."
+  },
+  "pagination": {
+    "itemsPerPage": "Rows per page",
+    "of": "of"
+  },
+  "details": {
+    "modules": "Modules",
+    "nodeTypes": "Node types",
+    "items": "Properties and child nodes",
+    "itemsHelp": "Property and child node definitions named with this prefix, in any node type.",
+    "module": "Module",
+    "version": "Version",
+    "sites": "Sites",
+    "core": "Jahia core",
+    "noSite": "No site",
+    "nodeType": "Node type",
+    "kind": "Kind",
+    "mixin": "Mixin",
+    "primary": "Primary type",
+    "abstract": "Abstract",
+    "supertypes": "Supertypes",
+    "item": "Name",
+    "declaringType": "Declared by",
+    "itemKind": {
+      "PROPERTY": "Property",
+      "CHILD_NODE": "Child node"
+    },
+    "noModule": "No module declares anything in this namespace.",
+    "noNodeType": "No node type is declared in this namespace.",
+    "noItem": "No property or child node is named with this prefix.",
+    "error": "The details could not be read: {{message}}"
+  }
+}

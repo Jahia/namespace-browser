@@ -1,0 +1,140 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    min-height: 0;
+    width: 100%;
+    min-width: 0;
+    contain: inline-size;
+    isolation: isolate;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium, 16px);
+    padding: var(--spacing-large, 24px);
+    border-radius: 4px;
+    background: var(--color-white);
+    box-shadow: 0 4px 8px 0 rgba(19, 28, 33, 0.2);
+    min-width: 0;
+    contain: inline-size;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-large, 24px);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-medium, 16px);
+}
+
+.search {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.stateFilter {
+    min-width: 220px;
+}
+
+.tableBox {
+    overflow-x: auto;
+    container-type: inline-size;
+}
+
+.table {
+    min-width: 800px;
+}
+
+.table tbody tr {
+    height: auto;
+    min-height: 48px;
+}
+
+.table tbody td {
+    height: auto;
+    padding-top: var(--spacing-small, 8px);
+    padding-bottom: var(--spacing-small, 8px);
+}
+
+.cellText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.paginationBox {
+    display: flex;
+    overflow-x: auto;
+}
+
+.pagination {
+    flex-wrap: nowrap;
+    width: max-content;
+    margin-left: auto;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* The details sub-row spans the visible width of the table box, even when the table scrolls sideways:
+   its content is in the first cell, the others are empty */
+.table tbody tr:has(.detailsRow) > td:first-child {
+    position: sticky;
+    left: 0;
+    flex: 0 0 100cqi;
+    width: 100cqi !important;
+    max-width: none !important;
+}
+
+.table tbody tr:has(.detailsRow) > td:not(:first-child) {
+    display: none;
+}
+
+.detailsRow {
+    width: 100%;
+    min-width: 0;
+    padding: var(--spacing-small, 8px) 0 var(--spacing-medium, 16px);
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-large, 24px);
+    min-width: 0;
+}
+
+.detailsSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small, 8px);
+    min-width: 0;
+}
+
+.nestedTable {
+    min-width: 640px;
+}
+
+.nestedTable tbody tr {
+    height: auto;
+    min-height: 40px;
+}
+
+.nestedTable tbody td {
+    height: auto;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
