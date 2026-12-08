@@ -1,0 +1,19 @@
+# Maven
+/target/
+# maven-release-plugin leftovers: a stale one makes release:prepare do nothing
+release.properties
+pom.xml.releaseBackup
+
+# Node and yarn that frontend-maven-plugin installs (anchored: a bare rule hides a Java package named node)
+/node/
+/node_modules/
+yarn-error.log
+
+# IDE and OS
+.idea
+*.iml
+.vscode/
+.DS_Store
+
+# Source maps are rebuilt by every build; the front-end itself is committed
+src/main/resources/javascript/apps/*.map
