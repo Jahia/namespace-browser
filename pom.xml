@@ -11,7 +11,7 @@
     <groupId>org.jahia.community</groupId>
     <artifactId>namespace-browser</artifactId>
     <name>Namespace Browser</name>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
     <packaging>bundle</packaging>
     <description>Server administration screen listing the JCR namespaces declared on the platform: prefix, URI, the modules whose node types use it, and the prefixes whose URI differs between the definitions and the repository.</description>
     <scm>

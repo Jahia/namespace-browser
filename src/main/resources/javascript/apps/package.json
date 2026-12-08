@@ -1,6 +1,6 @@
 {
     "name": "@jahia/namespace-browser",
-    "version": "1.0.0",
+    "version": "1.0.1-SNAPSHOT",
     "description": "Server administration screen listing the JCR namespaces declared on the platform",
     "license": "MIT",
     "private": true,
