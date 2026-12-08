@@ -51,15 +51,24 @@ The channel is a signed tag and a GitHub release with the jar built by CI (never
 commits, no force push), so `release:prepare` cannot push its version commits: versions move in pull
 requests.
 
-1. The release pull request carries the version: `pom.xml` and `package.json` at `X.Y.Z` (`package.json`
-   is copied into the jar), the `CHANGELOG.md` section dated. Before the push: `build.yml` green locally
-   (`mvn clean package`), `sonar-gate` at `PASS`, the `jahia-security-scan` rules clean
-   (`semgrep scan --config ../jahia-security-scan/tools/semgrep-harness/rules/jahia .`, excluding
-   `node_modules`, `node`, `target` and `src/main/resources/javascript/apps`).
-2. Once it is merged: `git tag -s namespace-browser-X.Y.Z <merge sha>` and push the tag.
-3. Build the jar in CI from the tag: `gh workflow run build.yml --ref namespace-browser-X.Y.Z`, then
+1. Every pull request carries a `.chachalog/<change>.md` fragment (`namespace-browser: patch|minor|major`,
+   one sentence; `.github/changelog-fragments.md`) and the README and `docs/` lines it changes. A push to
+   `main` makes `Chachalog - Prepare Changelog` open or update the bot pull request "chore: release
+   namespace-browser @ vX.Y.Z" (branch `release`), which writes the `CHANGELOG.md` section and
+   `.chachalog/.version`. Chachalog creates no GitHub release.
+2. The version pull request moves `pom.xml` and `package.json` to `X.Y.Z` (`package.json` is copied
+   into the jar). Before the push: `mvn clean package` green, `sonar-gate` at `PASS`, the
+   `jahia-security-scan` rules clean (`semgrep scan --config
+   ../jahia-security-scan/tools/semgrep-harness/rules/jahia .`, excluding `node_modules`, `node`,
+   `target` and `src/main/resources/javascript/apps`). Once it is merged, merge the bot release pull
+   request.
+3. `git tag -s namespace-browser-X.Y.Z <merge sha of the bot pull request>` and push the tag.
+4. Build the jar in CI from the tag: `gh workflow run build.yml --ref namespace-browser-X.Y.Z`, then
    `gh run download <run id> -n namespace-browser-bundle`. Check the manifest: version X.Y.Z, no
    `Jahia-Source-Folders`.
-4. `gh release create namespace-browser-X.Y.Z <jar> --notes-file <the CHANGELOG section>`.
-5. A pull request moves `pom.xml` and `package.json` to `X.Y.(Z+1)-SNAPSHOT` and opens the next
-   `CHANGELOG.md` section.
+5. `gh release create namespace-browser-X.Y.Z <jar> --notes-file <the CHANGELOG section>`, a full
+   release (not a prerelease): `docs-academy-publish.yml` then pushes `docs/` to the Academy (the
+   guide's front matter says `publish: false` until the Academy team places and publishes the page).
+6. A pull request moves `pom.xml` and `package.json` to `X.Y.(Z+1)-SNAPSHOT`.
+7. Update the Store pack (`../store-submissions/namespace-browser/`): the CI jar, `listing.html`
+   (upload facts, description, change log), screenshots when the screen changed.

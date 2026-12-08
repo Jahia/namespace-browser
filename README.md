@@ -34,6 +34,9 @@ Space) into three tables:
 The screen has a search (prefix, URI, module, node type), a state filter, pagination, and
 **Export CSV** / **Export JSON** of the whole list.
 
+The administrator guide, with the states and how to diagnose a module whose definitions do not deploy,
+is [`docs/namespace-browser.md`](docs/namespace-browser.md), published to the Jahia Academy.
+
 ## Install
 
 Download `namespace-browser-<version>.jar` from the
@@ -80,6 +83,13 @@ Deploy `target/namespace-browser-<version>.jar` from Administration > Modules, o
 ```bash
 curl -u root:<password> -F bundle=@target/namespace-browser-1.0.0-SNAPSHOT.jar -F start=true http://localhost:8080/modules/api/bundles
 ```
+
+## Contributing
+
+Every pull request carries a changelog fragment in `.chachalog/` (how to write one:
+[`.github/changelog-fragments.md`](.github/changelog-fragments.md)) and updates this README and
+`docs/` where it changes what they describe. `docs/` is the Academy's folder: its Markdown is pushed to
+the Academy on each release.
 
 ## Development
 
