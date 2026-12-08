@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.0.1 (unreleased)
+
 ## 1.0.0 (2026-12-08)
 
 - Server Settings screen listing the JCR namespaces of the platform: prefix, URI in the definitions and in

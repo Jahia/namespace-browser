@@ -53,7 +53,7 @@ requests.
 
 1. The release pull request carries the version: `pom.xml` and `package.json` at `X.Y.Z` (`package.json`
    is copied into the jar), the `CHANGELOG.md` section dated. Before the push: `build.yml` green locally
-   (`mvn clean install`), `sonar-gate` at `PASS`, the `jahia-security-scan` rules clean
+   (`mvn clean package`), `sonar-gate` at `PASS`, the `jahia-security-scan` rules clean
    (`semgrep scan --config ../jahia-security-scan/tools/semgrep-harness/rules/jahia .`, excluding
    `node_modules`, `node`, `target` and `src/main/resources/javascript/apps`).
 2. Once it is merged: `git tag -s namespace-browser-X.Y.Z <merge sha>` and push the tag.
