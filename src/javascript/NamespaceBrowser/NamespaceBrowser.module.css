@@ -45,10 +45,11 @@
 
 .tableBox {
     overflow-x: auto;
+    container-type: inline-size;
 }
 
 .table {
-    min-width: 900px;
+    min-width: 800px;
 }
 
 .table tbody tr {
@@ -89,10 +90,13 @@
     gap: 4px;
 }
 
-/* The details sub-row spans the table: its content is in the first cell, the others are empty */
+/* The details sub-row spans the visible width of the table box, even when the table scrolls sideways:
+   its content is in the first cell, the others are empty */
 .table tbody tr:has(.detailsRow) > td:first-child {
-    flex: 1 1 100%;
-    width: 100% !important;
+    position: sticky;
+    left: 0;
+    flex: 0 0 100cqi;
+    width: 100cqi !important;
     max-width: none !important;
 }
 
@@ -121,7 +125,7 @@
 }
 
 .nestedTable {
-    min-width: 760px;
+    min-width: 640px;
 }
 
 .nestedTable tbody tr {
