@@ -46,19 +46,20 @@ An OSGi UI extension (Track 2 front end, Track 3 Java) adding one Server Setting
 
 ## Release
 
-The channel is a tag and a GitHub release with the jar built by CI (never Nexus, never
-`release:perform`, never a laptop build).
+The channel is a signed tag and a GitHub release with the jar built by CI (never Nexus, never
+`release:perform`, never a laptop build). `main` is under the Jahia org ruleset (pull request, signed
+commits, no force push), so `release:prepare` cannot push its version commits: versions move in pull
+requests.
 
-1. Every change reaches `main` through a pull request with `build.yml` green, `sonar-gate` at `PASS` and
-   the `jahia-security-scan` rules clean (`semgrep scan --config ../jahia-security-scan/tools/semgrep-harness/rules/jahia .`,
-   excluding `node_modules`, `node`, `target` and `src/main/resources/javascript/apps`).
-2. In that pull request, date the version's section in `CHANGELOG.md` and set `package.json` to the
-   release version (`release:prepare` bumps the pom only; `package.json` is copied into the jar).
-3. On `main`: `mvn release:clean`, then `mvn -B release:prepare -DreleaseVersion=X.Y.Z
-   -DdevelopmentVersion=X.Y.(Z+1)-SNAPSHOT -Dtag=namespace-browser-X.Y.Z -DskipTests` (signed commits,
-   pushes the two version commits and the tag). Then set `package.json` to the next snapshot through a
-   pull request.
-4. Build the jar in CI from the tag: `gh workflow run build.yml --ref namespace-browser-X.Y.Z`, then
+1. The release pull request carries the version: `pom.xml` and `package.json` at `X.Y.Z` (`package.json`
+   is copied into the jar), the `CHANGELOG.md` section dated. Before the push: `build.yml` green locally
+   (`mvn clean install`), `sonar-gate` at `PASS`, the `jahia-security-scan` rules clean
+   (`semgrep scan --config ../jahia-security-scan/tools/semgrep-harness/rules/jahia .`, excluding
+   `node_modules`, `node`, `target` and `src/main/resources/javascript/apps`).
+2. Once it is merged: `git tag -s namespace-browser-X.Y.Z <merge sha>` and push the tag.
+3. Build the jar in CI from the tag: `gh workflow run build.yml --ref namespace-browser-X.Y.Z`, then
    `gh run download <run id> -n namespace-browser-bundle`. Check the manifest: version X.Y.Z, no
    `Jahia-Source-Folders`.
-5. `gh release create namespace-browser-X.Y.Z <jar> --notes-file <the CHANGELOG section>`.
+4. `gh release create namespace-browser-X.Y.Z <jar> --notes-file <the CHANGELOG section>`.
+5. A pull request moves `pom.xml` and `package.json` to `X.Y.(Z+1)-SNAPSHOT` and opens the next
+   `CHANGELOG.md` section.
