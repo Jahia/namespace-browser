@@ -64,6 +64,12 @@ const TypesCell = ({ns, t}) => (
 
 TypesCell.propTypes = {ns: PropTypes.object.isRequired, t: PropTypes.func.isRequired};
 
+// A details row renders the expanded namespace in its first cell (CSS stretches it over the row) and
+// nothing in the others.
+const renderDetails = ({data}) => <div className={styles.detailsRow}><NamespaceDetails prefix={data.prefix}/></div>;
+const detailsFirst = render => context => (context.data.isDetails ? renderDetails(context) : render(context));
+const mainOnly = render => context => (context.data.isDetails ? null : render(context));
+
 export const NamespaceBrowser = () => {
     const {t} = useTranslation(NS);
     const {data, loading, error, refetch} = useQuery(NAMESPACES_QUERY, {fetchPolicy: 'network-only'});
@@ -116,11 +122,6 @@ export const NamespaceBrowser = () => {
         value,
         label: value === ALL ? t(`${NS}:filter.all`) : t(`${NS}:state.${value}`)
     }));
-
-    const detailsFirst = render => context => (context.data.isDetails
-        ? <div className={styles.detailsRow}><NamespaceDetails prefix={context.data.prefix}/></div>
-        : render(context));
-    const mainOnly = render => context => (context.data.isDetails ? null : render(context));
 
     const columns = [
         {key: 'prefix', label: t(`${NS}:column.prefix`), width: '180px', render: detailsFirst(({data: ns}) => <PrefixCell ns={ns} t={t}/>)},

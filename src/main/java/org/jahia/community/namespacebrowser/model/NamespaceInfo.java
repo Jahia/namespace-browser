@@ -24,6 +24,27 @@ public final class NamespaceInfo {
         IN_USE
     }
 
+    /** What uses a prefix: the node types declared in it, and the item definitions named with it. */
+    public static final class Usage {
+        private final List<String> modules;
+        private final List<String> nodeTypes;
+        private final int mixinCount;
+        private final int itemCount;
+
+        /**
+         * @param modules    ids of the modules declaring node types in the namespace, sorted
+         * @param nodeTypes  names of the node types declared in the namespace, sorted
+         * @param mixinCount how many of those node types are mixins
+         * @param itemCount  how many property and child node definitions, in any type, are named with the prefix
+         */
+        public Usage(List<String> modules, List<String> nodeTypes, int mixinCount, int itemCount) {
+            this.modules = Collections.unmodifiableList(modules);
+            this.nodeTypes = Collections.unmodifiableList(nodeTypes);
+            this.mixinCount = mixinCount;
+            this.itemCount = itemCount;
+        }
+    }
+
     private final String prefix;
     private final String definitionsUri;
     private final String repositoryUri;
@@ -39,22 +60,19 @@ public final class NamespaceInfo {
      * @param definitionsUri the URI of the prefix in the loaded definitions, or {@code null}
      * @param repositoryUri  the URI the repository holds for the prefix, or {@code null}
      * @param reserved       whether JCR reserves the prefix (jcr, nt, mix, sv, xml, rep, default)
-     * @param modules        ids of the modules declaring node types in the namespace, sorted
-     * @param nodeTypes      names of the node types declared in the namespace, sorted
-     * @param mixinCount     how many of those node types are mixins
-     * @param itemCount      how many property and child node definitions, in any type, are named with the prefix
+     * @param usage          the node types and item definitions using the prefix
      * @param state          the state derived from the above
      */
     public NamespaceInfo(String prefix, String definitionsUri, String repositoryUri, boolean reserved,
-                         List<String> modules, List<String> nodeTypes, int mixinCount, int itemCount, State state) {
+                         Usage usage, State state) {
         this.prefix = prefix;
         this.definitionsUri = definitionsUri;
         this.repositoryUri = repositoryUri;
         this.reserved = reserved;
-        this.modules = Collections.unmodifiableList(modules);
-        this.nodeTypes = Collections.unmodifiableList(nodeTypes);
-        this.mixinCount = mixinCount;
-        this.itemCount = itemCount;
+        this.modules = usage.modules;
+        this.nodeTypes = usage.nodeTypes;
+        this.mixinCount = usage.mixinCount;
+        this.itemCount = usage.itemCount;
         this.state = state;
     }
 

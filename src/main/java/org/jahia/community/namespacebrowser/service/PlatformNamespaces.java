@@ -131,6 +131,18 @@ public final class PlatformNamespaces {
     }
 
     private static List<ModuleInfo> modules(JCRSessionWrapper session, Set<String> moduleIds) throws RepositoryException {
+        Map<String, Set<String>> sitesByModule = sitesByModule(session, moduleIds);
+        JahiaTemplateManagerService templates = ServicesRegistry.getInstance().getJahiaTemplateManagerService();
+        List<ModuleInfo> out = new ArrayList<>();
+        for (String id : moduleIds) {
+            out.add(moduleInfo(id, templates.getTemplatePackageById(id),
+                    new ArrayList<>(sitesByModule.getOrDefault(id, new TreeSet<>()))));
+        }
+        return out;
+    }
+
+    /** The sites each of the given modules is installed on, as the caller's session sees them. */
+    private static Map<String, Set<String>> sitesByModule(JCRSessionWrapper session, Set<String> moduleIds) throws RepositoryException {
         Map<String, Set<String>> sitesByModule = new TreeMap<>();
         for (JCRSiteNode site : JahiaSitesService.getInstance().getSitesNodeList(session)) {
             List<String> installed = site.getInstalledModules();
@@ -143,16 +155,17 @@ public final class PlatformNamespaces {
                 }
             }
         }
-        JahiaTemplateManagerService templates = ServicesRegistry.getInstance().getJahiaTemplateManagerService();
-        List<ModuleInfo> out = new ArrayList<>();
-        for (String id : moduleIds) {
-            JahiaTemplatesPackage pkg = templates.getTemplatePackageById(id);
-            String version = pkg != null && pkg.getVersion() != null ? pkg.getVersion().toString() : null;
-            String state = pkg != null && pkg.getState() != null && pkg.getState().getState() != null
-                    ? pkg.getState().getState().name() : null;
-            out.add(new ModuleInfo(id, pkg != null ? pkg.getName() : id, version, state,
-                    new ArrayList<>(sitesByModule.getOrDefault(id, new TreeSet<>()))));
+        return sitesByModule;
+    }
+
+    /** A module's name, version and state; the id alone when no package is deployed under it. */
+    private static ModuleInfo moduleInfo(String id, JahiaTemplatesPackage pkg, List<String> sites) {
+        if (pkg == null) {
+            return new ModuleInfo(id, id, null, null, sites);
         }
-        return out;
+        String version = pkg.getVersion() != null ? pkg.getVersion().toString() : null;
+        String state = pkg.getState() != null && pkg.getState().getState() != null
+                ? pkg.getState().getState().name() : null;
+        return new ModuleInfo(id, pkg.getName(), version, state, sites);
     }
 }

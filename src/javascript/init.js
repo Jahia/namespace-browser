@@ -4,7 +4,7 @@ import {registry} from '@jahia/ui-extender';
 import {Code} from '@jahia/moonstone';
 import {NamespaceBrowser} from './NamespaceBrowser/NamespaceBrowser';
 
-export default function () {
+export default function registerNamespaceBrowser() {
     registry.add('callback', 'namespaceBrowser', {
         targets: ['jahiaApp-init:60'],
         callback: async () => {

@@ -18,7 +18,7 @@ export const matches = (ns, query) => {
         return true;
     }
     return [ns.prefix, ns.definitionsUri, ns.repositoryUri, ...ns.modules, ...ns.nodeTypes]
-        .some(v => v && v.toLowerCase().includes(q));
+        .some(v => v?.toLowerCase().includes(q));
 };
 
 export const toCsv = (namespaces, headers) => {

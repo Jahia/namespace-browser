@@ -107,7 +107,7 @@ public final class NamespaceInventory {
             String definitionsUri = definitions.get(prefix);
             String repositoryUri = repository.get(prefix);
             out.add(new NamespaceInfo(prefix, definitionsUri, repositoryUri, RESERVED_PREFIXES.contains(prefix),
-                    new ArrayList<>(acc.modules), new ArrayList<>(acc.nodeTypes), acc.mixins, acc.items,
+                    new NamespaceInfo.Usage(new ArrayList<>(acc.modules), new ArrayList<>(acc.nodeTypes), acc.mixins, acc.items),
                     state(definitionsUri, repositoryUri, acc.nodeTypes.isEmpty(), acc.items == 0)));
         }
         return out;
