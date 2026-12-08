@@ -3,6 +3,8 @@
 A Jahia server administration screen, **Administration > Server > Configuration > Namespaces**, that
 lists the JCR namespaces declared on the platform.
 
+![The Namespaces screen: each prefix with its URI, modules, node type count and state](.github/images/01-namespaces-list.png)
+
 For each prefix it shows:
 
 - the URI, read twice: from the node type definitions Jahia loaded (`NodeTypeRegistry`) and from the
@@ -27,8 +29,10 @@ Space) into three tables:
 - **Properties and child nodes**: the item definitions named with the prefix, whatever the namespace of
   the type declaring them (residual `*` definitions are left out).
 
- The screen has a search (prefix, URI,
-module, node type), a state filter, pagination, and **Export CSV** / **Export JSON** of the whole list.
+![The ctpl row expanded: the classic-templates module with its version, state and sites, then its 37 node types](.github/images/02-namespace-details.png)
+
+The screen has a search (prefix, URI, module, node type), a state filter, pagination, and
+**Export CSV** / **Export JSON** of the whole list.
 
 ## Install
 
